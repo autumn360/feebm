@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>巴哈姆特 30 週年 · 板主回憶錄</title>
+<style>
+  :root{
+    --wall:#d3c4ba;
+    --wall-2:#cab9af;
+    --baseboard:#5a3a26;
+    --baseboard-2:#41281a;
+    --floor-a:#d2935d;
+    --floor-b:#c4854f;
+    --cloth:#f1e9da;
+    --cloth-2:#e6dcc6;
+    --wood:#8c5a39;
+    --wood-dark:#6b4426;
+    --ink:#43301f;
+    --ink-soft:#8a7158;
+    --teal:#4f9187;
+    --teal-soft:rgba(79,145,135,0.14);
+    --red:#a8503c;
+    --red-soft:rgba(168,80,60,0.14);
+    --gold:#c79a4b;
+    --sans:"PingFang TC","Microsoft JhengHei","Heiti TC",sans-serif;
+    --mono:"SF Mono","Menlo","Consolas",monospace;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;height:100%;}
+  body{
+    font-family:var(--sans);
+    color:var(--ink);
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    background:var(--floor-a);
+  }
+
+  /* ---------- Header : wallpaper zone ---------- */
+  header{
+    position:relative;
+    flex:0 0 auto;
+    padding:clamp(16px,2.6vh,28px) clamp(20px,4vw,56px) clamp(20px,2.8vh,30px);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:
+      repeating-linear-gradient(90deg, var(--wall) 0px, var(--wall) 18px, var(--wall-2) 18px, var(--wall-2) 36px);
+    border-bottom:10px solid var(--baseboard);
+    box-shadow:0 4px 0 var(--baseboard-2);
+  }
+  .deco{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    opacity:0.85;
+  }
+  .frame-icon, .clock-icon{
+    width:34px;height:34px;
+    border-radius:3px;
+    flex:0 0 auto;
+  }
+  .frame-icon{
+    background:#8a4a30;
+    border:3px solid #6b3520;
+    box-shadow:inset 0 0 0 3px #c79a6b;
+  }
+  .clock-icon{
+    background:#dfe6e8;
+    border:3px solid #5a7a85;
+    border-radius:50%;
+    position:relative;
+  }
+  .clock-icon::before{
+    content:"";
+    position:absolute; left:50%; top:50%;
+    width:2px;height:9px;background:#33424a;
+    transform:translate(-50%,-100%) rotate(20deg);
+    transform-origin:bottom;
+  }
+  .clock-icon::after{
+    content:"";
+    position:absolute; left:50%; top:50%;
+    width:2px;height:6px;background:#33424a;
+    transform:translate(-50%,-100%) rotate(110deg);
+    transform-origin:bottom;
+  }
+
+  .brand{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    z-index:1;
+  }
+  .brand .num{
+    font-family:var(--mono);
+    font-weight:800;
+    font-size:clamp(26px,3.4vw,42px);
+    color:#fff;
+    background:var(--red);
+    padding:2px 10px;
+    border-radius:4px;
+    box-shadow:0 3px 0 #7a3526;
+    letter-spacing:1px;
+  }
+  .brand .title{
+    font-size:clamp(18px,2vw,25px);
+    font-weight:700;
+    color:var(--ink);
+    letter-spacing:2px;
+  }
+  .brand .sub{
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--ink-soft);
+    letter-spacing:1px;
+  }
+  .meta{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--ink-soft);
+    text-align:right;
+    line-height:1.6;
+    z-index:1;
+  }
+  .meta .pagenum{color:var(--red); font-weight:700;}
+
+  /* ---------- Grid : wood floor zone ---------- */
+  main{
+    flex:1 1 auto;
+    padding:clamp(16px,2.4vh,26px) clamp(20px,4vw,56px);
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    grid-template-rows:repeat(2,1fr);
+    gap:clamp(16px,2vw,24px);
+    min-height:0;
+    background:
+      repeating-linear-gradient(0deg, var(--floor-a) 0px, var(--floor-a) 46px, var(--floor-b) 46px, var(--floor-b) 92px),
+      repeating-linear-gradient(90deg, rgba(0,0,0,0.05) 0px, transparent 2px, transparent 70px);
+  }
+  @media (max-width:980px){
+    main{grid-template-columns:repeat(2,1fr); grid-template-rows:repeat(3,1fr);}
+  }
+  @media (max-width:560px){
+    main{grid-template-columns:1fr; grid-template-rows:repeat(6,1fr); overflow-y:auto;}
+  }
+
+  .card{
+    position:relative;
+    background:linear-gradient(160deg,var(--cloth),var(--cloth-2));
+    border-radius:18px;
+    padding:20px 18px 16px;
+    display:flex;
+    flex-direction:column;
+    min-height:0;
+    overflow:hidden;
+    opacity:0;
+    transform:translateY(10px) scale(0.985);
+    transition:opacity .55s ease, transform .55s ease;
+    box-shadow:
+      0 0 0 4px var(--wood),
+      0 0 0 7px var(--wood-dark),
+      0 8px 0 rgba(0,0,0,0.18);
+  }
+  .card.show{
+    opacity:1;
+    transform:translateY(0) scale(1);
+  }
+
+  /* tiny pixel flower-vase centerpiece, corner accent */
+  .vase{
+    position:absolute;
+    top:8px; right:10px;
+    width:16px; height:20px;
+    opacity:0.9;
+  }
+  .vase svg{display:block; width:100%; height:100%;}
+
+  .card-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin-bottom:10px;
+    margin-right:20px;
+    flex:0 0 auto;
+  }
+  .account{
+    font-family:var(--mono);
+    color:#fff;
+    background:var(--wood-dark);
+    font-size:13.5px;
+    font-weight:700;
+    letter-spacing:0.5px;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    padding:3px 9px;
+    border-radius:6px;
+  }
+  .account::before{
+    content:"#";
+    color:var(--gold);
+    margin-right:2px;
+  }
+  .board{
+    font-size:11px;
+    color:#2e5d56;
+    background:var(--teal-soft);
+    border:1.5px solid var(--teal);
+    padding:3px 9px;
+    border-radius:999px;
+    white-space:nowrap;
+    max-width:42%;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    flex:0 0 auto;
+    font-weight:600;
+  }
+
+  .memo-wrap{
+    position:relative;
+    flex:1 1 auto;
+    min-height:0;
+    overflow:hidden;
+  }
+  .memo{
+    height:100%;
+    overflow-y:auto;
+    font-size:13.5px;
+    line-height:1.65;
+    color:var(--ink);
+    white-space:pre-wrap;
+    padding-right:6px;
+    scrollbar-width:thin;
+    scrollbar-color:var(--red-soft) transparent;
+  }
+  .memo::-webkit-scrollbar{width:5px;}
+  .memo::-webkit-scrollbar-thumb{background:var(--red-soft); border-radius:3px;}
+  .memo-fade{
+    position:absolute;
+    left:0;right:6px;bottom:0;
+    height:22px;
+    background:linear-gradient(to bottom, transparent, rgba(241,233,218,0.95));
+    pointer-events:none;
+  }
+
+  /* ---------- Footer ---------- */
+  footer{
+    flex:0 0 auto;
+    padding:12px clamp(20px,4vw,56px) clamp(14px,2.2vh,22px);
+    display:flex;
+    align-items:center;
+    gap:16px;
+    background:var(--baseboard);
+  }
+  .progress-track{
+    flex:1 1 auto;
+    height:8px;
+    background:rgba(0,0,0,0.3);
+    border-radius:5px;
+    overflow:hidden;
+    box-shadow:inset 0 1px 2px rgba(0,0,0,0.4);
+  }
+  .progress-fill{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,var(--teal),var(--gold));
+    border-radius:5px;
+  }
+  .controls{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    opacity:0.7;
+    transition:opacity .25s ease;
+  }
+  .controls:hover{opacity:1;}
+  .controls button{
+    background:#7a5638;
+    border:2px solid #41281a;
+    color:#f1e6d4;
+    width:30px;height:30px;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:12px;
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--mono);
+    box-shadow:0 2px 0 #2c1a10;
+    transition:transform .15s ease, background .2s ease;
+  }
+  .controls button:hover{background:#8c6745;}
+  .controls button:active{transform:translateY(1px); box-shadow:0 1px 0 #2c1a10;}
+  .controls button:focus-visible{outline:2px solid var(--gold); outline-offset:2px;}
+
+  @media (prefers-reduced-motion: reduce){
+    .card{transition:none;}
+  }
+
+  /* ---------- QR plaques ---------- */
+  .qr-stack{
+    display:flex;
+    flex-direction:row;
+    align-items:center;
+    gap:8px;
+    z-index:1;
+  }
+  .qr-plaque{
+    display:flex;
+    flex-direction:row;
+    align-items:center;
+    gap:7px;
+    background:linear-gradient(160deg,var(--cloth),var(--cloth-2));
+    border-radius:10px;
+    padding:5px 8px 5px 10px;
+    box-shadow:
+      0 0 0 2px var(--wood),
+      0 0 0 4px var(--wood-dark),
+      0 3px 8px rgba(0,0,0,0.22);
+    transition:transform .2s ease, opacity .2s ease;
+    text-decoration:none;
+  }
+  .qr-plaque img{
+    width:38px;height:38px;
+    background:#fff;
+    border-radius:4px;
+    padding:2px;
+    display:block;
+    order:2;
+  }
+  .qr-plaque .qr-title{
+    order:1;
+    font-size:11px;
+    font-weight:700;
+    color:var(--ink);
+    line-height:1.25;
+    text-align:right;
+    max-width:64px;
+  }
+  .qr-plaque:hover{transform:translateY(-2px);}
+  @media (max-width:980px){
+    .qr-stack{
+      flex-direction:column;
+      align-items:flex-end;
+      gap:6px;
+    }
+  }
+  @media (max-width:560px){
+    header{flex-wrap:wrap; row-gap:10px;}
+    .qr-stack{
+      flex-direction:row;
+      width:100%;
+      justify-content:flex-end;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="deco">
+    <div class="frame-icon"></div>
+    <div class="clock-icon"></div>
+  </div>
+
+  <div class="brand">
+    <span class="num">30</span>
+    <span class="title">巴哈姆特板主回憶錄</span>
+    <span class="sub">BAHAMUT&nbsp;·&nbsp;MODERATOR&nbsp;MEMORIES</span>
+  </div>
+
+  <div class="meta">
+    共 <span id="totalCount">0</span> 則回憶　·　第 <span class="pagenum" id="pageNum">1</span> / <span id="pageTotal">1</span> 頁
+  </div>
+
+  <div class="qr-stack">
+    <a class="qr-plaque" href="https://prj.gamer.com.tw/30y/blessingArea.php" target="_blank" rel="noopener" title="掃描查看完整回憶網頁">
+      <span class="qr-title">看完整回憶</span>
+      <img src="data:image/png;base64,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" alt="掃描 QR Code 看完整回憶" />
+    </a>
+    <a class="qr-plaque" href="https://prj.gamer.com.tw/prjform/index.php?sn=415" target="_blank" rel="noopener" title="掃描發表回憶">
+      <span class="qr-title">發表回憶</span>
+      <img src="data:image/png;base64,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" alt="掃描 QR Code 發表回憶" />
+    </a>
+  </div>
+</header>
+
+<main id="grid"></main>
+
+<footer>
+  <div class="controls">
+    <button id="prevBtn" title="上一頁" aria-label="上一頁">◀</button>
+    <button id="playBtn" title="播放/暫停" aria-label="播放或暫停">❚❚</button>
+    <button id="nextBtn" title="下一頁" aria-label="下一頁">▶</button>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+</footer>
+
+<template id="vaseTpl">
+  <svg viewBox="0 0 16 20" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+    <rect x="6" y="13" width="4" height="6" fill="#4f9187"/>
+    <rect x="5" y="12" width="6" height="2" fill="#3c726a"/>
+    <rect x="7" y="3" width="2" height="6" fill="#5a8a4a"/>
+    <rect x="3" y="2" width="3" height="3" fill="#e3879c"/>
+    <rect x="9" y="1" width="3" height="3" fill="#d6a3d8"/>
+    <rect x="6" y="0" width="3" height="3" fill="#e8b34d"/>
+  </svg>
+</template>
+
+<script>
+const DATA = [{"account": "jom811205", "board": "全明星街球派對", "memo": "巴哈姆特乘載了30年來的電玩人的酸甜苦辣\n能一起共同成長、見證時代的變遷感到榮幸\n一時巴哈姆特人、一世巴哈姆特人！"}, {"account": "wineswordgod", "board": "○ 俠盜獵車手", "memo": "1997年的國中 在那個還在使用NETTERM上BBS\n聽著白色33.6K數據機撥號的聲音才能連接上網\n在那個還要先進入倚天中文才有辦法看見BBS的年代，我與巴哈相遇了\n從在學校跟同學查詢KOF的招式表\n到高中時期開始撰寫的ACG作品心得文\n當年還有機會混了一個巴哈姆特專欄作家的頭銜放進自己的推甄自傳裡頭\n\n接近30個年頭的時間，看著LV9的討論區開始出現\n也從當初誓言單身的中二生 變成現在的中年爸爸\n巴哈與我一同成長的軌跡，真的是陪著我的青春一同走過\n歡慶巴哈30周年，讓我們一起迎接下一個30年吧~下一次..會不會換女兒也當版主來參加呢(笑)"}, {"account": "jacky8129", "board": "LoveLive!", "memo": "記得小時候有一次到親友家，當時看到表哥的電腦螢幕上閃爍著一個畫面：那是一個黑底、持續噴火的巨龍動態圖，伴隨著「巴哈姆特」字樣與等待輸入的登入欄位。那時年幼的我，還以為表哥正在玩什麼厲害的新遊戲，甚至吵著說我也要一起玩。就在申請帳號的那一刻起，我便悄悄邁入了這條勇者之路。\n\n在成長的路上，雖然曾因課業與生活忙碌而短暫離開，但每當自己在遊戲世界裡卡關、陷入迷惘，或是渴望尋找同好交流時，腦袋裡第一個浮現的避風港，永遠是巴哈姆特。\n\n從最初單純在哈啦區爬文、查攻略的潛水玩家，到後來開始在平台上分享心得，與網友們一起互動，後續甚至更進一步接觸了看板管理，加入了板務的行列。巴哈姆特對我而言，已經不只是一個網站，更像一本巨大的日記，記錄著我這些年來的青春與成長。不論現實生活多麼疲憊忙碌，只要打開網頁，那個最純粹、熱愛冒險的自己就會再次歸位。\n\n謝謝巴哈姆特一直以來的陪伴。30 周年快樂！未來的冒險，也請多多指教。"}, {"account": "a3020611", "board": "生死僵局 Deadlock", "memo": "巴哈姆特一直都在，縱貫了多數人的人生，謝謝巴哈姆特的站聚，給予當年的小孩子一個出門認識網友的契機，縱使已經是第29周年的站聚，仍能看到小孩子到場，或許在過去，我們沒有特別意識到，但站聚其實是把那份脆弱的網友情誼凝聚起來的一個好用藉口。大家不過就是想和想見的人一起吃頓飯、一起玩、一起笑，就像今天一樣。\n物事人非，很多事情都變了，但有些事始終不變，例如每年最後一定會出現的站長 Sega 的抽獎多人猜拳環節。\n而最不變的，是巴哈姆特一直都在。"}, {"account": "iori1402", "board": "輕小說綜合", "memo": "太棒了！從小知道巴哈姆特，我就加入至今，第一個帳號不見了，第二個帳號也有二十幾年，可以看見巴哈姆特三十年，真的是太好了！\n期待之後的每一個十年！💜🫡"}, {"account": "qqazzcv", "board": "空想奇談創作交流區", "memo": "已經忘記最早的巴哈長什麼樣子了，那年我好像才國小吧，不知道撥接跟ADSL是什麼，也不知道網路可以用來做什麼。\n\n爸爸的朋友買了天堂、RO、萬王之王的遊戲片回來，我搞不懂這些遊戲怎麼玩，跟單機遊戲很不一樣，有些同學也玩這些線上遊戲，到了補習班的電腦課，新天上碑、魔力寶貝、吞食天地、金庸群俠傳、三國演義......我自己玩，也看同學玩，不亦樂乎。\n\n到了國中，魔獸三國、魔獸信長成為主流，大家發瘋似的討論、揪團遊玩，每天打開電腦就是上GGC連線，還有去巴哈找攻略，跟人討論玩法。\n\n哦？巴哈姆特，我早就辦了巴哈帳號，也開始出沒在各大遊戲討論區，從跑跑卡丁車到天堂再到新絕代雙驕，搞鬼、精靈樂章、天使之戀、天外......我已經很習慣有巴哈的存在，卻忘記我什麼時候開始習慣有這個網站。\n\n遊戲琳瑯滿目，讓人眼花撩亂，一款接著一款，卻只有一個論壇，永遠在那。\n\n巴哈姆特，漸漸成了我對於遊戲情報、心得創作分享的一個重心，即使不玩線上遊戲、不上討論版了，打開巴哈依然是我維持了二十年的習慣，時至今日才發現，巴哈姆特已經比那些遊戲還重要。\n\n30歲的巴哈姆特，再繼續陪伴我至少20年吧！"}, {"account": "jhqul", "board": "聖騎士之戰", "memo": "這是我學生時代的回憶，我除了在上面觀看情報，也投稿繪圖作品，更因為擔任一個板的板務而結識很多人\n雖然近幾年都只是在上面觀看動畫瘋還有投稿繪圖占最多，不過以前那些回憶是抹去不掉的\n巴哈姆特 謝謝您"}, {"account": "nck648800", "board": "特邀板主", "memo": "現在的我已經32歲了，距離當版主已經是我國高中的時候了，起初當版主只是因為覺得好玩，同時也想要第一手知道並分享遊戲消息，結果哪知道越當越覺得有成就感，曾一次還是3個版的版主，可惜，部分遊戲已經消失在時代的洪流了，但那段當版主的時間，確實幫助我很多關於責任與情感的部分，有熱愛、同理、享樂，甚至還有遊戲中遇到爛更新的氣憤，只能說都是那時候的眼淚啊QQ"}, {"account": "kiseki", "board": "□ 運動遊戲討論區", "memo": "之前參加過第一屆版主聚會\n當時辦在台大旁的人性空間\n現場看到總管Sega、Linger、Cpan等\n以及戰狼兄、PS的奴隸、肥雨閒丸等版主朋友\n令人印象深刻\n\n畢業後進了遊戲業\n在某上市公司遇到現在的老婆\n交往後才知道她也曾是巴哈姆特BBS的版主\n還一次管兩個版比我還多\n\n後來出來自己創業開了遊戲公司\n也申請過幾次巴哈的東京電玩展參展補助\n一路走來真的是跟巴哈姆特有著許多的緣分"}, {"account": "samfan55", "board": "將太的壽司", "memo": "我已經年近50 沒想到巴哈姆特陪我一路走來30年\n先在這裡祝巴哈姆特生日快樂！也期待我80歲生日那天能再來參加版聚..XD\n\n這裡乘載著我們許多人的回憶\n早期的天堂版、酸甜苦辣、場外．．．認識了許多人 許多名字都在眼前歷歷在目\n這裡見證著我們一路的青春歲月\n巴哈姆特就像一個傳承 不知不覺我女兒也到了開始上網的年紀\n或許未來有一天 他可以在這裡看到我曾經留下的足跡\n\nPS：不知道站長還會不會在民生東路附近那家早餐點買早餐? 好久沒偶遇了~QQ\n\n謝謝巴哈姆特陪我們一起成長。"}, {"account": "candyyou", "board": "▽ 神之領域", "memo": "有需要可以上台分享，但暫時還沒想到要分享什麼？！XD~"}, {"account": "andy506022", "board": "特邀板主", "memo": "您們好，我現在是YouTube 頻道「騏樂繞地球🌍」的執行長劉騏樂，現在是一位14萬訂閱獲得白金獎牌認證的YouTuber（可至YouTube 搜尋🔍騏樂繞地球🌍 )、3萬追蹤的ig創作者（可至ig搜尋🔍clb_0923)，google評論是擁有破千則評論的第八級嚮導，同時也是演員、主持人；很開心這次可以被邀請 真是回憶滿滿 最後望一切安好順遂😊\n\n以下是我的Yt與ig (包含毛小孩的）還有email的連結，還請撥空參考🙏\n\nhttps://youtube.com/@chile0923?si=FLoA5IGOQofyN7Eb\n\n https://www.instagram.com/clb_0923?igsh=MWhsaXQ2OTV5ZGQ2Mg==\n\nAndy506022@yahoo.com.tw\n\nhttps://www.instagram.com/lss_1111?igsh=MXE5YWF4dGhnbDQ1OA=="}, {"account": "cherry50533", "board": "特邀板主", "memo": "巴哈應該是我最開始得到網路成癮（？）的地方，因太鼓達人來到哈拉區，與台灣各地的玩家交(筆)流(戰)，後來無意間遇到生活類版面，認識很多朋友，最有印象的事是我初次要申請一個小板的版主，但收到無數次退件通知，理由都是因為版面凝聚力不足\n\n我一直想怎樣才叫凝聚力?於是我把腦筋動到辦比賽活動上，讓大家知道哈拉板可交流賽事活動（好像邪教），引導了很多奇摩家族玩家來版面交流，增進實質凝聚力，申請到板主並認識系統操作跟板務交流\n\n後來一些因緣際會接觸場外板務群，我不知道現在的場外已經如何了(現在努力在這特殊版面上都辛苦了)，但不得不說場外的流量是讓我快速學習到甚麼叫做爆肝的地方..欸不是，是學習到很多事情如何評估權衡利弊、在廣大又快速的流量中做最適合、盡量公平的判斷，這些經驗在目前工作或舉辦活動、任何需要溝通的地方都有用的上，我很珍惜這個經驗。並且持續活用這個經驗在我最喜歡的太鼓達人遊戲賽事交流上\n\n回想年輕的時候，有許多在管理上跟站務不少衝突的地方，我以為我差不多要成黑名單了，沒想到還可以坐一起吃飯、聊天，還有太多好笑的回憶可以說了（會太長），總而言之感謝巴哈姆特"}, {"account": "asusxcomae86", "board": "特邀板主", "memo": "我曾經擔任PSP副版主，後來因為個人課業因素而離開板務。說實在真的內心是有那麼一點遺憾。\n出社會數年後，我回來巴哈逛逛自己喜歡的作品的板。但已經沒有時間與心思逗留太久。\n其實我知道巴哈姆特一直都在，後來也有出了動畫瘋，翻譯跟彈幕都是令人著迷的地方。\n我是一位從高中一路看著巴哈姆特到現在超過二十年的老板友。\n這隻巴哈姆特一直隨著時間與潮流進化。由衷希望再未來的數十年，巴哈姆特能永遠陪伴著我們這群熱愛動漫遊戲的玩家。\n那些板上的留言，辯論與分享。現在回過頭來，都是我心中寶貴的回憶之一。\n祝巴哈姆特 生日快樂"}, {"account": "a3853848", "board": "ARC Raiders", "memo": "不知不覺～巴哈已經三十歲了！　雖然註冊時間要明年才滿8年級生就是了XD\n從還很屁的學生時期就在巴哈打滾，中間經歷了當個菜鳥各種發文和爬文、到能夠自己寫心得文和攻略文還有拍各種的遊戲影片，甚至到後來任職板務、整理精華區等等，也經歷過許多荒唐事情，像是SD鋼彈就跟朋友一起組隊打官方舉辦的線下比賽，還有曾發生過初級頻道被老鳥開分色房炸魚所以自組巡邏隊去掃黑房，還曾發生過處理板上爭議文被打電話恐嚇的事情，這些想起來就好像是昨天的事情\n前幾年擔任的某款鋼彈手遊板務在結束營運後順便就自請卸任了，本以為不會再擔任板務一職，沒想到去年一款ARC RAIDER直接讓我重新燃起了沒日沒夜玩遊戲的精神，以前那種想自己寫心得文的心情又被重新點燃了，只能說真的感謝巴哈～讓我一路以來認識了那麼多的好友"}, {"account": "a19563247", "board": "DJMAX", "memo": "在DJMAX一段時間，輾轉去S4 online當版主，也是很長久的回憶"}, {"account": "Lucifer1", "board": "○ 暗黑破壞神", "memo": "還記得上一次參加板主聚，好像是十多年、二十年前在復興南路的一間\"現代啟示錄\"，當時我還在城邦的 PCuSER 寫雜誌，想說手上有多的資源，請 SEGA 幫我抽獎，獎項好像是一年份的密技吱吱叫，SEGA 也很好心的幫我們抽出。現在回過頭想想我真是臭不要臉，直接ㄠ了一個曝光機會~XDD"}, {"account": "q780402", "board": "特邀板主", "memo": "我很高興能曾有機會體巴哈姆特服務過\n我還記得25年前當上科隆online版主時的雀躍\n也很感謝巴哈姆特陪伴我的大半人生\n讓我到今天還依然對遊戲保持著熱情\n謝謝巴哈姆特！"}, {"account": "sosgogo", "board": "軒轅劍 單機系列", "memo": "大家好，擔任軒轅劍單機系列板主多年。\n任期通過時間，是2007-10-06 01:06:01。\n\n當時還在就讀大學，是大學生，\n距離現在，已經過去18年，快19年。\n\n回想起第一次管版、第一次水桶。\n回想起第一次收板友來信、第一次收總管信件、第一次收到A車信件。\n\n認識巴哈朋友，經歷風風雨雨。\n想說，這一次30週年，就一定要來看看。\n\n希望巴哈姆特越來越好，成長茁壯。\n\n最後，還是要說一句！\n巴哈我大哥！請支持巴哈姆特動畫瘋！"}, {"account": "jacky80336", "board": "Pokémon Sleep", "memo": "從大學時代在宿舍敲著鍵盤、第一次點進巴哈姆特的那天起，我的遊戲生涯就注定與這裡緊密相連。\n那時的青春很單純，熱血卻常在卡關時碰壁。每當迷失在錯綜複雜的迷宮、或被魔王卡得一籌莫展時，「上巴哈查攻略」成了我最安心的習慣。精確的資料、神人玩家的無私分享，就像是黑暗中亮起的火把，總能讓我撥雲見日，享受遊戲最純粹的流暢與快樂。巴哈姆特對我而言，從來不只是一個網頁，而是冒險路上最堅實的後盾。\n時光荏苒，我從當年的伸手黨，蛻變成了哈啦板的板主。當年的熱血少年前額已有了成熟的輪廓，但我對這裡的熱愛從未熄滅。現在的我不僅僅是在這裡尋找答案，更是在守護這片曾經溫暖我的土地，希望能把當年的那份感動，繼續傳遞給下一代冒險者。\n三十年，足以讓一個嬰兒步入而立，也足以讓巴哈姆特成為無數玩家心中不可抹滅的圖騰。謝謝你，巴哈姆特，三十週年快樂！未來的路，我們還要一起並肩走下去。"}, {"account": "mikexsu", "board": "特邀板主", "memo": "無，另外謝謝巴哈這個網站，多年承載眾多遊戲的歷史與社群回憶。"}, {"account": "davidzoids", "board": "特邀板主", "memo": "比起身為一個已經真的成荒島的荒島求生板的過往板主，姍筱創作者的身分讓我對巴哈有更深的連結。\n感謝巴哈在成為電玩動漫資訊討論網站的同時也提供了創作平台讓我這樣的圖文作家可以發揮。\n在30周年這特別的日子裡，我決定捐出用心保存至今(其實只是放在衣櫥裡)，當初20周年時得到的龍娘抱枕，讓她成為板主聚的象徵世世代代傳承下去！"}, {"account": "tomylee78", "board": "特邀板主", "memo": "真是意外30週年能被邀請來參加版主聚餐，真的現在瘋狂被社會拷打，上線巴哈姆特的時間也不若以往來的頻繁，但自從從八週年線下擺攤一路走來，那回憶的點點滴滴都是純粹的電玩宅回憶，是我願意分享給每一位宅宅的美好時刻。謝謝巴哈姆特，也祝你今年30週年快樂🎊"}, {"account": "shengbanglin", "board": "蒼空解放", "memo": "之前擔任「蒼空解放」版主時錄製的幾個影片，不知道有沒有用?\n雖然遊戲已經倒閉了，但當時找朋友一起連段打王的時候感覺真的很愉快，很少在動作類型的手機遊戲裡面找到需要坦、打、補定位，各司其職一起打王，一起合作破關的手機遊戲，同時還能一起連段實在是很有爽感。\nhttps://www.youtube.com/watch?v=uG_5NyjTtLQ\nhttps://www.youtube.com/watch?v=qPO-de0xw5g"}, {"account": "davidgw", "board": "○ 純情房東俏房客", "memo": "感覺要分享的有點多\n我先給連結，之後待補"}, {"account": "a23367083", "board": "EVE Online", "memo": "好久不見，巴哈姆特。\n我是walker9527，一位EVEonline的玩家。\n有一天EVEonline哈拉版上出現了版主發錯誤新手文章。\n巴哈姆特可說是台灣最大電玩討論區，遇到這種情形就開始與版主吵架，最後自己當上版主。\n結果做沒多久就忘記登入而被取消職位，時不時還被玩家調侃。\n最後祝巴哈姆特30歲生日快樂!(還有EVEonline已經23周年了喔)"}, {"account": "wesker01", "board": "生死格鬥 系列 (原名：Dead Or Alive )", "memo": "我是1999註冊巴哈bbs的(雖然知道巴哈還要再早一點),也因為巴哈認識了一群今天還有聯絡的朋友。算一算註冊年資已人生超過一半。雖然人事已非不過每年還是繳個動畫瘋當交伺服器維護費順便偶爾看個動畫。"}, {"account": "x6x6x6x6", "board": "3on3 FreeStyle", "memo": "很感謝巴哈姆特在我遊戲生涯中一直陪伴者我。"}, {"account": "a75462122", "board": "魔靈召喚", "memo": "我跟巴哈的緣份始於15年前\n最初只是查查資料跟分享一下自己的快樂\n直到後來慢慢開始分享攻略以至於希望能為自己歸屬的板塊出一分力\n巴哈從我還是個學生時陪伴到現在工作十年以上了\n希望能繼續存在下去 跟我一起經歷結婚跟組織家庭"}, {"account": "t0953628", "board": "亞人醬有話要說", "memo": "我們比起一分鐘前的我們更為進化，每旋轉一回就能稍稍往前邁進一步，這就是鑽頭啊！"}, {"account": "femc0811", "board": "LINE Rangers 銀河特攻隊", "memo": "想同年為了日文遊戲...\nDOSV...謝謝世界和平~"}, {"account": "bahabaha", "board": "特邀板主", "memo": "看我的帳號就知道我終身是巴哈的忠實帳戶"}, {"account": "scot2000", "board": "特邀板主", "memo": "十年前也因為擔任神劍online副板主 因此受邀參加\n如今30周年再開 又因此受邀參加 真的感到相當開心\n當時也有收到20周年的紀念鑰匙圈掛飾\n巴哈占據我太多記憶 從青少年到如今儼然已是中年大叔的熱血時光\n我把他當隨身鑰匙圈攜帶 這蘊含了年少時的衝動熱情 到如今中年的任性執著\n雖然在前幾年中間的勾環斷裂導致這巴哈紀念吊飾本體不知遺失何處 \n只留下勾環 依舊被我掛在鑰匙串上 \n\n每個遊戲對我而言都是不可抹滅的足跡 \n我總能在我熱愛的遊戲討論板中找尋當時的青春回憶 \n新生代巴友都會忽略的精華區 仍舊保存當時的攻略文章 每每查閱彷彿時光回朔\n一不小心就散發滿滿的老骨灰的味道 哈哈哈"}, {"account": "tasytm", "board": "特邀板主", "memo": "從啟蒙到「初代目」的淬鍊\n​回首在巴哈姆特的版務歲月，那是一段跨越近十年的青春軌跡。2006與2007年，我先後接下了《全民打棒球》與《魔獸世界》的副板主。那時的上任日期雖已不可考，卻是我踏入哈拉區管理領域、學習服務社群的珍貴啟蒙。\n\n​然而，最令我感到驕傲的，莫過於擔任《人中之龍》板的「初代目」板主。起初，只是名默默整理文章的小板主（後來的精華組）。憑藉著對神室町與熱血劇情的熱愛，我在2008年4月正式扛下板主重任。作為草創期的初代版務，那是一段披荊斬棘的拓荒期。從無到有地制定板規、引導討論風氣，再到建立完整且有系統的精華區，遊戲也從大量日文文本的難入手到後來親近台灣玩家的系列中文化，看著人龍板漸漸從冷門成長為凝聚同好的熱鬧重鎮，那份猶如「極道」般貫徹始終的熱血與歸屬感，至今仍讓我深深感動。\n\n​隨著歲月流轉，2013年轉戰《戰車世界》，經歷副板主、代管板主，最終在2014年10月底擔任正式板主，完成了最後一段管理任務。\n\n從早期的紅土球場、艾澤拉斯，到充滿義理的極道江湖，再到鋼鐵洪流的無情戰場，這段橫跨九年的巴哈版務生涯，不僅見證了遊戲世代的更迭，更是我身為玩家青春裡最閃耀的一枚徽章。"}, {"account": "bee5408", "board": "特邀板主", "memo": "感謝"}, {"account": "p2550905", "board": "特邀板主", "memo": "感謝遊戲生涯一路有巴哈相伴，也感謝巴哈大哥讓我們有很多的熱門新番動畫、懷舊動畫可以看!"}, {"account": "boboak47", "board": "特邀板主", "memo": "我還記得巴哈姆特還沒有那麼有名氣的時候，我還在當時的奇摩家族寫各種遊戲攻略及密技，當時不出名，但家族瀏覽人數也是很多，那時就很享受經營自己討論區的感覺，後來隨著巴哈姆特哈啦板越來越多，開始嘗試擔任小版主幫忙整理精華區，後來當時的哈啦板因為太多人洗板及違規，並開始報名副版主幫忙篩選文章，讓新來的玩家能有好環境閱讀，也是因為經常管理，大家有看到我的表現並給予我鼓勵，讓我有很大的成就感，這次很開心能夠受邀為30週年特邀版主來參加這次活動，謝謝巴哈姆特陪伴我的人生，有你真好！"}, {"account": "yu1142120", "board": "特邀板主", "memo": "從小時候開始，我就習慣在巴哈姆特查找遊戲攻略、認識各種作品\n不知不覺間，歲月飛逝，當年的學生也成了朝九晚五的社畜\n而我依然每天都會上巴哈姆特逛逛\n對我來說，巴哈姆特就像是一路陪伴我成長的青春回憶"}, {"account": "sk131", "board": "特邀板主", "memo": "先祝巴哈30週年生日快樂，不知不覺也混了27年，雖然曾任的職務是冷門的妹妹公主副板，但就任期間是有努力辦活動的，極少數人才可能知道的妹姬花牌就我設計的，某年還很榮幸地和幾個卡牌遊戲版做聯合板聚，成為了打卡點之一，想想真的是段美好的回憶。\n另一個值得一提的是旋風管家板的初回板聚是我主辦的，我雖然非板務但為了成功板聚還努力先把當時不適任的板主請下，讓真正有心的板友上任板主成功地申請到資格，之後聯絡各處好心同好協助提供展示用品，幫忙出搶答大賽要用的題庫，直至板聚當天努力和板主招待各路同好，也是一段甜蜜的過去。\n僅此，希望巴哈能長長久久直到我躺平的那一刻～"}, {"account": "dwew0202", "board": "光速軌道 Avatar Drive", "memo": "不知不覺也用了20年的巴哈姆特，這裡從BBS時期的特別互動、到後來見證了哈啦區的成立，每個時期都有不同的回憶。"}, {"account": "a6319my", "board": "特邀板主", "memo": "巴哈姆特的帳號是我國中開始為了找遊戲攻略而註冊的，沒想到不知不覺就三十周年了，想來也有很多記憶，謝謝有巴哈姆特這個論壇讓我當初在玩遊戲時可以找到很多資料。也很開心有這個地方繼續讓許多跟我一樣的人對這個地方充滿記憶跟青春。"}, {"account": "ex123581321", "board": "特邀板主", "memo": "2009年當上板主，將近一年，是我人生當中最特別的回憶之一。謝謝巴哈姆特給我這個機會。"}, {"account": "rebbites", "board": "妹妹公主 ～Sister Princess～", "memo": "祝巴哈30周年生日快樂\n當初辦巴哈帳號好像是為了查暗黑破懷神2(簡稱D2)攻略辦的.當時網咖不外乎都是3大遊戲包場(CS.天堂跟暗黑破壞神2)\n隨著年齡的增長遊戲漸漸的也比較少玩.轉向開始入坑動漫圈.動畫看著看著巴哈動畫瘋不知不覺也出現了\n會來當妹妹公主副板跟版主當時是同學.都有共同興趣看動畫\n\n巴哈真的是承載了我的青春跟回憶啊"}, {"account": "s11933017", "board": "特邀板主", "memo": "當年為成年時剛接觸網路，為了註冊一個淡水阿給遊戲帳號，但不小心註冊成了巴哈姆特的會員，還拼命寄信到官網的找回密碼都失敗，有夠好笑（誰讓那時候搜尋遊戲但引擎跳出來的第一個鏈接都是巴哈姆特），到後來在巴哈上每天登入茶水間就是為了玩黃金右腳、到茶水間消失、中間也經歷了幾任冷門版版務，經歷了狂熱的遊戲參與武鬥大會和線下公會團聚會，也經歷了幾任奔現但無疾而終的前任🫣，更從家人無法理解為什麼我像著魔一樣每天都在巴哈巴哈，到後來認同巴哈姆特遊戲這個偉大的資訊站，巴哈姆特已然是我生命中重要的一部份，上次參加的是二十週年站聚，很榮幸能參與巴哈姆特的第三十周年~恭喜。也祝福巴哈姆特能永立不敗之地，越來越好，生日快樂，巴哈姆特。"}, {"account": "ThiefFan", "board": "特邀板主", "memo": "BBS時代看很多同學在電腦教室聊天，內容幾乎都是幾歲住哪等身家調查，覺得很無趣，還是自己去打電動，大學沒社團不聯誼，都窩在宿舍玩超任，直到有巴哈姆特，才創了一直在網路上用到現在的帳號，尋找同好聊遊戲。但是幫自己設下了達不到的目標要讓發文數是上站次數x2，以至於後來又創小號上線聊天，聊到後來居上，主號都冷凍了。物換星移，經歷許多次巴哈改版，也當過一陣子BBS跟哈拉區版務，到現在還在巴哈查遊戲資料看動畫瘋，20周年紀念徽章被我掛在房間，一把老骨頭這次是衝著30周年紀念徽章報名的，巴哈姆特伴我超過半生，能走過這麼長時間真的很不容易，巴哈姆特生日快樂～"}, {"account": "fred", "board": "◇ 魔法風雲會&卡片遊戲", "memo": "沒想到30週年了~我在2000年時當上了討論版的副版主，現在已經是2026年了，26個年頭過去了，巴哈依然是我很愛上去看文章的地方，雖然BBS沒落了~但Web版卻蓬勃發展，希望繼續有下一個30週年~大家從年輕到變成大叔，大叔變成阿伯都有巴哈在陪伴著!"}, {"account": "Umbrella9999", "board": "特邀板主", "memo": "巴哈姆特陪伴我學生時代找遊戲攻略到出社會至今能跟喜愛電玩的同好交流，我獨愛跟一群對遊戲認知差不多與比我更強更淵博的同好交流，畢竟現實中大多數朋友都只能淺聊遊戲。\n\n巴哈姆特也是在我一些生活低潮時吐苦水的管道，一個\"能討論電玩\"但又能延伸\"不只能討論電玩\"的好討論區。\n\n縱使樹大有枯枝，網路交流必有____，有時候在生活比較順風順水的時候，跟著場外一起鬧也是很有趣的時光。\n\n在這裡最喜歡討論的就是老遊戲，從MD~NGC這段時間是我最快樂的電玩與學生時代，也很幸運自己能有這樣的家庭，稱不上大富大貴，但至少能在這個黃金時代認識很多一流的遊戲。"}, {"account": "a79816", "board": "英雄連隊", "memo": "巴哈是個各路好手都可以暢所欲言的地方"}, {"account": "kawasumimai", "board": "特邀板主", "memo": "每個勇者都是旅人，來到巴哈，離開巴哈，在巴哈來來往往。\n30年的歲月，\n即使今日的巴哈不再復見當年的知己或友人，\n象徵著往日回憶的巴哈依舊長存，\n巴哈是所有勇者永遠的道標，等著勇者們再次歸來。"}, {"account": "marvin53", "board": "特邀板主", "memo": "【勇者築夢二十載，致我們的巴哈姆特】\n今年巴哈姆特迎來30週年，而我驚覺，自己註冊成為「勇者」竟也超過了20年。\n\n回首當年，網路還是藍白相間的簡樸畫面。那時的快樂很單純為了卡關在哈啦板翻遍精華區、每天準時上站簽到領巴幣、為了一件新的勇者造型興奮不已。巴哈姆特不僅僅是個網站，更是課業與生活壓力下，一個能盡情釋放ACG熱血的秘密基地。\n\n這20年間，現實中的我經歷了身份轉變，從青澀學生走入柴米油鹽，而巴哈姆特也從BBS討論區，蛻變成擁有電玩瘋、GNN 的動漫聖地。\n\n改變的是我們眼角的細紋與生活的重心，不變的是點開網站時，那份對熱愛事物的初心。\n\n現在的我有時只是默默潛水，但每當看見那尊熟悉的Logo，就像看到青春的燈塔依然亮著。謝謝巴哈姆特陪伴了我半生、橫跨了二十載的歲月。\n\n巴哈姆特30週年快樂！只要心中熱血未熄，我們的勇者冒險，就永遠是現在進行式。"}, {"account": "cologulu", "board": "特邀板主", "memo": "我想很多老人與巴哈的回憶\n都是從學生時期開始的吧\n\n我還記得當時應自己朋友的邀約\n一起去找個喜歡的遊戲申請當版主\n那時在整理精華區的資料時\n還曾經被台灣論壇的板誤嗆聲說:\n「你們資料精華區資料好長一片都不刪減，這樣容量會爆掉吧!板主都不用管理的喔?」\n我看了這句，當下的反應...大概沉默了五秒才擠出一個\n「蛤?」\n\n後來跟其他朋友討論，大家得出的結論是:「原來台灣論壇的精華區是有容量限制的喔?」\n\n那個時候的回憶真的好多\n看著巴哈從PTT進化到WEB再一路發展至今\n以前只覺得巴哈是我這個I人平時在班上聊動漫遊戲會被笑的阿宅\n可以找尋同好暢談的園地\n現在藉由動畫瘋的功績\n已經變成人人口中的巴哈我大哥了\n\n30年前我絕對想不到今天這個畫面是長甚麼樣子\n未來的30年我也想像不到巴哈這頭召喚獸\n可以升級到甚麼程度\n\n說不定未來大家都不用買主機了\n只要登入巴哈帳號就可以在遊戲首發日\n馬上暢玩最新的最終幻想、惡靈古堡、或是其他大作了吧\n到時大家搞不好身邊都有一隻立體投影的巴哈小龍AI可以聊天問事\n還能夠在新聞上看到SEGA爺爺在夜市吃別人的烤玉米呢\n\n謝謝巴哈\n不管以前、現在，還是未來\n有你真好\n謝謝"}, {"account": "julianjulian", "board": "特邀板主", "memo": "我來自台東，是一名從小就因為性別氣質，被霸凌的男同性戀者，而看動漫畫與玩線上遊戲，是我能夠稍微忘記現實生活的美好時光，也在線上交了不少朋友，當然，其中有不少時間，是在巴哈爬文、查攻略、打嘴砲，GNN新聞幾乎是每天都要看，後來竟然還推出動畫瘋，巴哈真是太棒了！今早，收到這則邀約覺得非常開心，巴哈開站時，我大概6歲，沒想到如今已經過了30年，我想，巴哈一定可以繼續陪伴喜歡ACG的人們，再渡過許多快樂的30年、50年、100年吧。謝謝,巴哈姆特,xoxo"}, {"account": "loveshigaku", "board": "特邀板主", "memo": "當版務的時候是RO板，還是大學的時候，不知不覺已經20年前了，謝謝巴哈邀請。"}, {"account": "goldmouse320", "board": "特邀板主", "memo": "恭喜巴哈姆特３０周年！"}, {"account": "a22360993", "board": "鬼武者", "memo": "自會使用網路開始的孩提時代，便開始認識巴哈姆特，於持續打電動的成長過程中，貴站真的給予了許多資源與協助，亦在當年鬼武者遊戲紅翻天時，對一閃技巧及劇情等資料提供心得，爾後更有幸擔任哈拉版版主，直到大學時期因網路不佳之問題，未能正常上線而被強制離職，實在是相當對愧對當時的板友與站方，沒想到在這麼盛大的日子，竟能有榮幸收到邀請，真的是非常感謝，在此衷心祝賀巴哈姆特30周年壽誕愉快"}, {"account": "fenny32041", "board": "特邀板主", "memo": "謝謝巴哈姆特讓我找到許多小夥伴!!"}, {"account": "eva01test", "board": "動感音樂 系列", "memo": "當時只是個延畢的大學生，想說可以增加一下遊戲知名度就報名了攤位，\n感謝當時有很多強者的支援，攤位上有很多很棒的展示品以及強者令人在為觀止的技術展示，\n為了讓攤位能夠多一點有趣的氛圍所以拜託了一位當時社團的學妹出了一個遊戲中的巫女角色，\n這位巫女現在是我老婆了。"}, {"account": "coasta97929", "board": "七龍珠 系列", "memo": "在巴哈也打滾好幾年了....充滿著回憶，認識了不少人，甚至後來會固定參加巴哈市集的販售，一路走來，台灣有你們才有這麼壯大的遊戲社群！！\n\n我愛巴哈!!!"}, {"account": "doris58", "board": "動物之森 系列 （動物森友會）", "memo": "https://prj.gamer.com.tw/live/2014/\nhttps://youtu.be/kYPYjO7353Q?si=cqFg7zuA9LgW8Qz2"}, {"account": "slidr", "board": "特邀板主", "memo": "回憶當版主已經是15年起，從學生時代巴哈就一直是我的網頁首頁，每次開電腦最期待的事就是看巴哈有什麼遊戲要聞。當年也未曾想過會有機會當上PS3,Xbox 360跟電綜板的板務，曾經大戰許多魔人，也認識了很多朋友。雖然後來因為現實工作不得不退去職務，但即使在現今數位媒體發達蓬勃的年代，還是習慣把巴哈當作最主要的ACG資訊來源。祝巴哈30週年生日快樂，接下來該訓練小孩用巴哈了。"}, {"account": "k96321k", "board": "特邀板主", "memo": "恭喜巴哈姆特30週年，時光飛逝沒想到曾經擔任過板主的我也可以受到邀請，巴哈姆特是陪我從小到大的遊戲論壇，很多點點滴滴都在巴哈姆特度過，接下來希望巴哈姆特可以持續下去到40週年甚至百年，巴哈姆特是台灣最大的遊戲論壇，感謝巴哈姆特特別邀請我來參加聚餐，謝謝。"}, {"account": "yahiko", "board": "星際大戰遊戲專板", "memo": "人生沒有幾個三十年，遠從BBS時期就稍有涉獵巴哈，後改為Web討論區也花了不少時間在巴哈，也當過管版的人員，很大程度整個遊戲的人生就跟巴哈綁定在一起，大家四十週年再見一面"}, {"account": "billachon", "board": "純愛手札系列", "memo": "純愛手札板是我們青春的回憶，那回憶一一湧現，讓我們永藏哲經典的回憶，寫下永恆的篇章…"}, {"account": "funghy200", "board": "特邀板主", "memo": "從小就開始使用巴哈姆特查詢遊戲攻略，到後來開始進行創作、撰寫文章及攻略，讓我經歷了從用戶轉變成創作者的過程，在這一路上受到了版上各位玩家的指教，讓我成長了很多"}, {"account": "bobocha", "board": "棕色塵埃 2", "memo": "先後擔任棕2哈拉板板主和副板主的三年來，看著棕2板一路過來的成長。雖然路途上不少風波，但也認識了很多人，經歷了不少事件。不論是離開或留下來繼續陪伴的人當中，記得彼此相遇時的快樂，並把這樣的快樂傳給下一個在未來路上認識的人，使其成為一條充滿「意義」的道路，這就是巴哈勇者們存在的意義吧！如果是勇者欣梅爾，也會這麼做的"}, {"account": "rougs417", "board": "AKB48 系列", "memo": "哈囉巴哈姆特，祝30週年快樂！\n身為一個天天使用的網友來說，已經成為我生活密不可分的一部分了。不只是巴哈姆特小屋，我也很喜歡哈拉區、電玩瘋跟動畫瘋等服務。\n我也會想等領到終生俸以後去巴哈姆特工作，哈哈！\n好辣，30年真的不容易，士成家立業的年紀了，看著巴哈姆特茁壯成熟，真的很開心！\n也祝福巴哈姆特可以持續走下去50週年，甚至100週年喔！"}, {"account": "wjh1629", "board": "特邀板主", "memo": "想當年擔任板務的時候還是個國中生\n國中生小屁孩時期跟人家擔任板務\n而一當就當了將近六年的時間，期間跟板主還有其他副板一起遇到亂板討論解決方案\n整理精華區等等，對當時的我來說真的是一個特別的經歷\n而這期間也是代管了不少看板\n如今也已經是個出社會十幾年的人了\n雖然也沒當板務很久了\n但還是會定期上來巴哈看看\n沒想到此次巴哈會有特邀版主的名額，沒參加過板聚的我這次決定一起前往共襄盛舉"}, {"account": "a121232923", "board": "明日方舟", "memo": "巴哈姆特對身為 00 後的我而言，就像網路上的第二個家。從學生時期在電腦課查資料時認識這個網站，到放學後前往圖書館瀏覽各種遊戲相關資訊，巴哈姆特陪伴了我許多成長的時光。\n\n這些年來，它早已成為我生活的一部分，也讓我在線上與線下認識了許多朋友。擔任版主的三年間，更讓我學到了許多事情，也深刻體會到社群經營者肩負的責任與不易。\n\n期盼巴哈姆特能持續陪伴更多玩家成長，朝著下一個十年、四十週年的里程碑穩步邁進。"}, {"account": "r243813", "board": "台南市", "memo": "點開我的管理職，這不只是我的「板務紀錄」，更是一幅我與巴哈姆特共同走過的跨界地圖。  \n這十多年來，我的板務足跡從最核心的遊戲討論出發，經歷了充滿速度感的《跑跑卡丁車》、經典硬派的《GTA》\n到近年的《星穹鐵道》。到了 2018 年，隨著熱情延伸，我進一步踏入了《工作細胞》等動漫世界。\n當直播浪潮興起，我投入了實況主看板的管理；最後，這份守護社群的心，甚至從網路虛擬走進了現實生活，\n擔任起地區生活板《台南市》的板主。  我曾十次寫下身兼三項板職的狂熱紀錄。不論是通宵整理遊戲精華區，\n還是在看板面臨動盪時，義無反顧接下「代管板主」的救火重任，我始終在各個討論區與實況、\n地區板間引導良性討論，為板友搭建交流的橋樑。每一次的交棒，\n雖然是某個章節的終點，卻也凝聚成我最榮榮耀的勳章。  \n從遊戲、動漫、實況，再到地區，巴哈姆特早已超越討論區，無縫融入了我的生命軌跡。\n我很驕傲能以管理者的身份，也是我對巴哈最深沉的告白。\n30週年快樂，未來我們繼續前行！  \nhttps://home.gamer.com.tw/artwork.php?sn=5966846"}, {"account": "oscar750131", "board": "特邀板主", "memo": "謝謝巴哈姆特，"}, {"account": "sirroni", "board": "特邀板主", "memo": "從高中時期的巴哈姆特BBS開始，和同學一起從DREAMCAST主機各種遊戲，看著各種大神分享的遊戲攻略和心得，隨著年紀的增長，科技也越來越發達，線上遊戲讓人網路無遠弗屆，越來越多大神熱心地分享，終於自己也忍受不了的開始分享，而後申請了板主，真是不可多得的經驗！祝巴哈姆特 30週年 生日快樂！"}, {"account": "viggo1113", "board": "特邀板主", "memo": "巴哈伴隨我中學時光，沒想到受邀了，一定要參加！"}, {"account": "forsteven", "board": "特邀板主", "memo": "當年玩遊戲找攻略的好地方，甚至認識了一群知心好友。"}, {"account": "aworm", "board": "特邀板主", "memo": "當遊戲版主已經過了15年，收到邀請才回憶起當時的情景，感謝巴哈~"}, {"account": "jko78945", "board": "歡樂惡搞 KUSO", "memo": "「我好想幫助歡樂惡搞Kuso板」\n在2009-2010年的遙遠當年\n當時我尊敬的雪原雪、舅舅、教授板主們因為爭議事件而被解職\n看著版上正在徵副板主的招募文章，我懷著滿腔熱血應徵並驚喜的當上了歡樂惡搞kuso板的副版主\n\n雖然當時因為我還是大學生的原因，管板的品質可能並不如其他大版主優質，只能在一些簡單的地方給予幫助\n但也是在那時我深深認知道這份職務的不容易也讓我得到寶貴的管理經驗\n\n雖然不久後我與其餘諸位版主還是都解職了，但那段時光仍然是我一生中一段頗具收穫，同時也是和自己所喜愛的版面共同前行的美好過往，一轉眼竟然也16年過去了，真的是相當令人懷念。"}, {"account": "brendanhsu", "board": "特邀板主", "memo": "對巴哈最早的印象，就是國小的時候發現有彈水阿給討論版，想要在上面發文所以認真的看了版規\n- 本版禁止注音文，火星文 -\n但當時小小ㄉ腦袋轉不過來，發文還是自然地用了注音文，就被刪文了\n一時間好著急，感覺就像觸發天條，我趕忙又在同一樓底下發文道歉，對不起對不起 >.<\n後來，應該是一位板務回了我「沒關係的，下次多留意就好了」\n回想起來很棒，巴哈是一個可以與同好交流的地方，而且包容著當時只有國小的我，真是不錯吶"}, {"account": "wosopu", "board": "特邀板主", "memo": "當初從BBS巴哈姆特開始註冊，最早好像是查太空戰士8的攻略，慢慢開始每天就是看看表特板有沒有無名小站的正妹，看看KUSO板有沒有99推的笑話，跟Mr.Children板有沒有新歌。偶爾也會查遊戲攻略，到處去閒晃RO板、 Diablo板、WOW板等。\n\n得知要改成網頁版時，為了新功能的紙娃娃系統賺巴幣，跑去酸甜苦辣板水了幾篇文章，然後突然就決定「我要當板主！」，沒想到申請就上了。\n\n然後就被檢舉當板主前水了幾篇文章，見識到酸民一遇吐痰一遇到來，想當然爾，我是馬上就做出了回應，乖乖刪文扣巴幣。\n\n後來就乖乖地治理酸甜板，還做了每週更換進板畫面的不成文規定，當時都是抓網路上2ch或是K島的溫馨圖。然後妹子們、不是，是副板們一個接一個出現了，當然還有男的不過自動忽略，為保護當事者就不一一點名了。\n\n後來也舉辦了板圖徵稿活動，從這裡就開始記憶模糊了，可能是大學出國交換學生、或是經歷了幾段感情，申請了卸任板主。\n\n沒想到巴哈已經30週年了，好老喔，居然還記得我，我也慢慢想起來了，還好有你，還有你們，謝謝，謝謝。"}, {"account": "eanian014", "board": "特邀板主", "memo": "​點開巴哈姆特的特邀電子郵件時，老實說，心裡沉睡已久的「板主魂」瞬間被喚醒了。身為《Crash Fever》（CF）的卸任板主，能以特邀嘉賓的身份參與巴哈姆特 30 週年聚會，除了榮幸，更多的是一種「美好不再」的惋惜。\n​回想當年手忙腳亂處理板務、排解爭議，再到今天看著這個孕育台灣 ACG 文化的殿堂邁入第三十個年頭，我們因巴哈姆特認識彼此，而巴哈姆特讓電玩世界更美好。"}, {"account": "lcoffee", "board": "GE Online 王者之劍 R", "memo": "＜巴哈姆特與我＞以下文長～\n　\nhttps://home.gamer.com.tw/artwork.php?sn=6347888"}, {"account": "soultaker", "board": "特邀板主", "memo": "巴哈姆特30週年\n對於自己註冊則是25週年\n從中學註冊到現在\n看著巴哈姆特開了商城，開了VIP，開了動畫瘋\n自己從會主動發心得到比較處於被動接收資訊\n但依然還是常常來巴哈姆特，來看著遊戲新聞以及遊戲討論\n謝謝巴哈姆特的陪伴，也祝福巴哈姆特蒸蒸日上"}, {"account": "yafi", "board": "特邀板主", "memo": "我與巴哈洽特的一份情"}, {"account": "dp92132", "board": "特邀板主", "memo": "學生時期的青春歲月幾乎都泡在巴哈上面"}, {"account": "superbebe", "board": "特邀板主", "memo": "擔任版主期間遇到爭議議題，第一時間需要先請版友冷靜並避免漫罵，版主群也需注意不可偏袒，可先至官網或去信詢問官方客服是否有相關公告或回應可供做為依據，避免無端猜測"}, {"account": "cat050262002", "board": "特邀板主", "memo": "我對我當版務的記憶已經很模糊了，但巴哈對我而言最珍貴的意義是當時的真三國無雙版，小時候愛打遊戲的我習慣有玩什麼遊戲都會上巴哈爬爬文，也因為當時在真三國無雙版認識了一群朋友，我們的友情持續到交換了站外聯繫方式，一起去玩線上遊戲、線下見面、甚至到對方的家裡去跨年，一起玩的過程也發生了許多事情。\n從MSN到LINE，我們從還在念書的小屁孩變成了在現實中努力生活的大人，交際圈變了、不再像以前能夠有許多時間打遊戲，興趣可能也慢慢的不同，但十幾年過去了，我們依然有一個群組，會突然有人蹦出消息，或是偶爾約吃飯。\n\n長大後的我從事模特兒跟主持人的工作，一樣喜歡在閒暇的時候打打遊戲，因此也會有機會接到一些遊戲的商業活動，即使現在有很多新的討論社群，每次接到遊戲類的主持或COSER的工作，我還是習慣會上巴哈姆特看一看，雖然我的帳號已經不再活躍，但對我來說巴哈姆特不只是一個網站，而是乘載我從小到大許多回憶的地方。"}, {"account": "asd80888", "board": "特邀板主", "memo": "從男孩，到成年，邁入社會，遊戲的世界，總有巴哈姆特陪伴！"}, {"account": "phil055085", "board": "特邀板主", "memo": "玩天堂不離天堂哈拉版 有幸參與板務活動 是寶貴的經驗"}, {"account": "LORDZEPHYR", "board": "魔物獵人 系列", "memo": "感謝巴哈這三十年的陪伴，以及分享"}, {"account": "t020370675", "board": "特邀板主", "memo": "在巴哈姆特任職版主是一段非常特別的經歷，我還記得我在上課的時候思考版規怎麼寫，為了版面去學html，在群組裡處理紛爭，在遊戲中認識本來不可能會認識的人，還有知道什麼是石器大百科w"}, {"account": "x778888778", "board": "特邀板主", "memo": "【從最低門檻到光速上任：我在巴哈的那些年】\n巴哈姆特 30 週年了，身為橫跨《GTA》、《TWoM》、《原神》等十多個看板的精華組員與前板務，我有很多年的時間都留給了後台。\n\n我的巴哈管理生涯充滿了戲劇性的數字：2019 年，我踩著 175 天的最低門檻入選無板主管理小組；2020 年夏天，我更寫下清晨 4 點申請、下午 16 點即上任的「12小時光速代管」紀錄。但也有些數字讓人哭笑不得，比如同年 10 月申請《原神》代管，45 小時內就被拒絕；之後再挑戰正式板主，結果在經歷了 261 個小時（整整 9 個工作天）的漫長等待後，依然換來一封拒絕信。\n\n板務是個沒有薪水、純靠熱情的工作。\n我有過熬夜排版，也在最混亂的看板頂上救火；雖然有過光速上任的成就感，但也有過被站方拒絕的無奈，不過這些也都成為我過去特別的回憶\n\n謝謝巴哈的存在，讓愛玩遊戲的我們，不僅能在看板上與同好互動，也能在後台當個守護看板秩序的管理者。巴哈姆特 30 週年快樂！"}, {"account": "su770321", "board": "魔物獵人 系列", "memo": "我剛開始使用巴哈是想要查找KOF的攻略，我在巴哈上充實了許多知識後，逐漸打贏了原本小店中打不贏的人，\n於是我更加膨脹了，覺得自己很強，在巴哈姆特直接尋找高手對戰。\n\n那個晚上，三場勝負全部被對方完勝，我甚至無法碰到對方一下，\n心中第一次理解索隆對戰鷹眼後喊出的那句「世界怎麼會離我這麼遙遠？」\n\n當場跪下拜師，在巴哈姆特認識到了我師父後，是我最愉快的時光，\n從高手的觀點中能夠理解到許多自身的不足，\n這也讓我在後來遊玩魔物獵人時，寫攻略給新手時更加注重能提升觀念的部分。"}];
+
+const PAGE_SIZE = 6;
+const PAGE_DURATION = 10000; // ms per page
+const pages = [];
+for(let i=0;i<DATA.length;i+=PAGE_SIZE){ pages.push(DATA.slice(i,i+PAGE_SIZE)); }
+
+let pageIndex = 0;
+let playing = true;
+let timer = null;
+let progressStart = null;
+let rafId = null;
+
+const grid = document.getElementById('grid');
+const pageNumEl = document.getElementById('pageNum');
+const pageTotalEl = document.getElementById('pageTotal');
+const totalCountEl = document.getElementById('totalCount');
+const progressFill = document.getElementById('progressFill');
+const playBtn = document.getElementById('playBtn');
+const vaseTpl = document.getElementById('vaseTpl');
+
+totalCountEl.textContent = DATA.length;
+pageTotalEl.textContent = pages.length;
+
+function renderPage(idx){
+  grid.innerHTML = '';
+  const items = pages[idx];
+  items.forEach((item, i)=>{
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.style.transitionDelay = (i*55) + 'ms';
+
+    const vase = document.createElement('div');
+    vase.className = 'vase';
+    vase.appendChild(vaseTpl.content.cloneNode(true));
+    card.appendChild(vase);
+
+    const head = document.createElement('div');
+    head.className = 'card-head';
+    const acc = document.createElement('span');
+    acc.className = 'account';
+    acc.textContent = item.account;
+    const board = document.createElement('span');
+    board.className = 'board';
+    board.textContent = item.board;
+    head.appendChild(acc);
+    head.appendChild(board);
+
+    const memoWrap = document.createElement('div');
+    memoWrap.className = 'memo-wrap';
+    const memo = document.createElement('div');
+    memo.className = 'memo';
+    memo.textContent = item.memo;
+    const fade = document.createElement('div');
+    fade.className = 'memo-fade';
+    memoWrap.appendChild(memo);
+    memoWrap.appendChild(fade);
+
+    card.appendChild(head);
+    card.appendChild(memoWrap);
+    grid.appendChild(card);
+  });
+
+  requestAnimationFrame(()=>{
+    requestAnimationFrame(()=>{
+      grid.querySelectorAll('.card').forEach(c=>c.classList.add('show'));
+    });
+  });
+
+  pageNumEl.textContent = idx+1;
+}
+
+function goTo(idx, restart=true){
+  pageIndex = ((idx % pages.length) + pages.length) % pages.length;
+  renderPage(pageIndex);
+  if(restart) restartProgress();
+}
+
+function next(){ goTo(pageIndex+1); }
+function prev(){ goTo(pageIndex-1); }
+
+function restartProgress(){
+  cancelAnimationFrame(rafId);
+  clearTimeout(timer);
+  progressStart = performance.now();
+  if(playing){
+    tickProgress();
+    timer = setTimeout(next, PAGE_DURATION);
+  } else {
+    progressFill.style.width = '0%';
+  }
+}
+
+function tickProgress(){
+  const elapsed = performance.now() - progressStart;
+  const pct = Math.min(100, (elapsed / PAGE_DURATION) * 100);
+  progressFill.style.width = pct + '%';
+  if(playing && pct < 100){
+    rafId = requestAnimationFrame(tickProgress);
+  }
+}
+
+function setPlaying(v){
+  playing = v;
+  playBtn.textContent = playing ? '❚❚' : '▶';
+  restartProgress();
+}
+
+document.getElementById('nextBtn').addEventListener('click', ()=>{ goTo(pageIndex+1); });
+document.getElementById('prevBtn').addEventListener('click', ()=>{ goTo(pageIndex-1); });
+document.getElementById('playBtn').addEventListener('click', ()=> setPlaying(!playing));
+
+document.addEventListener('keydown', (e)=>{
+  if(e.key === 'ArrowRight') next();
+  if(e.key === 'ArrowLeft') prev();
+  if(e.key === ' '){ e.preventDefault(); setPlaying(!playing); }
+});
+
+goTo(0);
+</script>
+
+
+</body>
+</html>
